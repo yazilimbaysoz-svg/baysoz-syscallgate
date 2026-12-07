@@ -1,0 +1,32 @@
+{
+  "ociVersion": "1.0.2",
+  "comment": "OCI bundle fixture — Baysöz Labs <baysozlabs@proton.me>",
+  "process": {
+    "args": [
+      "/bin/reader"
+    ]
+  },
+  "linux": {
+    "seccomp": {
+      "defaultAction": "SCMP_ACT_ERRNO",
+      "defaultErrnoRet": 1,
+      "architectures": [
+        "SCMP_ARCH_X86_64"
+      ],
+      "syscalls": [
+        {
+          "names": [
+            "read",
+            "write",
+            "close",
+            "exit",
+            "exit_group",
+            "futex",
+            "clock_gettime"
+          ],
+          "action": "SCMP_ACT_ALLOW"
+        }
+      ]
+    }
+  }
+}
